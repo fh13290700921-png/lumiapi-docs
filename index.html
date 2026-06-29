@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi API Docs - 开发者文档</title>
+  <meta name="description" content="Lumi API 开发者文档，包含 API Key、Base URL、Python、JavaScript、Curl、模型列表和错误码。" />
+  <link rel="icon" href="https://raw.githubusercontent.com/fh13290700921-png/lumi-assets/main/favicon.ico" />
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f8fafc;color:#0f172a}a{text-decoration:none;color:inherit}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.top{position:sticky;top:0;z-index:10;height:72px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 32px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}.brand img{width:38px;height:38px;object-fit:contain}.toplinks{display:flex;gap:12px}.btn{padding:10px 16px;border-radius:12px;font-weight:800}.primary{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}.ghost{background:#eef2ff;color:#4f46e5}.layout{display:grid;grid-template-columns:280px 1fr;max-width:1440px;margin:0 auto}.sidebar{position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto;padding:28px 20px;border-right:1px solid #e2e8f0;background:#fff}.sidebar h3{font-size:13px;color:#94a3b8;text-transform:uppercase;margin:22px 12px 10px}.sidebar a{display:block;padding:10px 12px;border-radius:10px;color:#475569;font-weight:700}.sidebar a:hover{background:#f1f5f9;color:#2563eb}.content{padding:48px 8%;max-width:1050px}.hero{padding:42px;border:1px solid #e2e8f0;border-radius:28px;background:radial-gradient(circle at 82% 12%,rgba(124,58,237,.18),transparent 35%),linear-gradient(135deg,#fff,#eef2ff);box-shadow:0 22px 70px rgba(15,23,42,.06)}.badge{display:inline-block;padding:7px 13px;border-radius:999px;background:#eef2ff;color:#4f46e5;font-weight:900}.hero h1{font-size:52px;line-height:1.1;margin:20px 0 14px;letter-spacing:-1.8px}.hero p{font-size:18px;line-height:1.8;color:#64748b;margin:0}.section{padding:58px 0 8px;border-bottom:1px solid #e2e8f0}.section h2{font-size:34px;margin:0 0 16px;letter-spacing:-.8px}.section p,.section li{color:#475569;line-height:1.8;font-size:16px}.card{padding:22px;border:1px solid #e2e8f0;border-radius:20px;background:#fff;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#eef2ff;color:#4f46e5;font-weight:900;margin:4px}.codebox{position:relative;margin:16px 0}.codebox pre{margin:0;padding:22px;border-radius:18px;background:#0b1220;color:#dbeafe;overflow:auto;line-height:1.7}.copy{position:absolute;right:12px;top:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;padding:8px 12px;font-weight:800;cursor:pointer}.table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden}.table th,.table td{text-align:left;padding:14px;border-bottom:1px solid #e2e8f0}.table th{background:#f8fafc}.table tr:last-child td{border-bottom:0}.warn{border-left:4px solid #f59e0b;background:#fffbeb;padding:16px;border-radius:12px;color:#92400e}.ok{border-left:4px solid #22c55e;background:#f0fdf4;padding:16px;border-radius:12px;color:#166534}footer{padding:40px 8%;color:#64748b;text-align:center}@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0;height:auto;border-right:0;border-bottom:1px solid #e2e8f0}.content{padding:30px 5%}.hero h1{font-size:38px}.grid{grid-template-columns:1fr}.top{padding:0 16px}.toplinks{display:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="https://raw.githubusercontent.com/fh13290700921-png/lumi-assets/main/logo.png" alt="Lumi API" />
+      <span>Lumi API Docs</span>
+    </a>
+    <div class="toplinks">
+      <a class="btn ghost" href="https://fh13290700921-png.github.io/lumiapi-home/">官网</a>
+      <a class="btn primary" href="https://api.lumiapi.xyz/register">免费注册</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>开始</h3>
+      <a href="#intro">简介</a>
+      <a href="#base-url">Base URL</a>
+      <a href="#api-key">获取 API Key</a>
+      <a href="#auth">认证方式</a>
+
+```
+  <h3>接入示例</h3>
+  <a href="#python">Python</a>
+  <a href="#javascript">JavaScript</a>
+  <a href="#curl">Curl</a>
+
+  <h3>接口</h3>
+  <a href="#chat">聊天接口</a>
+  <a href="#models">模型列表</a>
+  <a href="#embedding">Embedding</a>
+
+  <h3>其他</h3>
+  <a href="#errors">错误码</a>
+  <a href="#limits">速率限制</a>
+  <a href="#faq">FAQ</a>
+</aside>
+
+<main class="content">
+  <section class="hero" id="intro">
+    <span class="badge">OpenAI Compatible</span>
+    <h1>Lumi API 开发者文档</h1>
+    <p>使用一个统一的 OpenAI 兼容接口，快速接入主流 AI 模型。本文档将带你完成 API Key 获取、SDK 配置、聊天接口调用和常见错误排查。</p>
+  </section>
+
+  <section class="section" id="base-url">
+    <h2>Base URL</h2>
+    <p>所有 OpenAI 兼容请求都使用下面的 Base URL：</p>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>https://api.lumiapi.xyz/v1</code></pre>
+    </div>
+    <div class="ok">提示：在 Cherry Studio、Cursor、Cline、Open WebUI 等客户端里，把 OpenAI Base URL 改成这个地址即可。</div>
+  </section>
+
+  <section class="section" id="api-key">
+    <h2>获取 API Key</h2>
+    <ol>
+      <li>打开 Lumi API 控制台并登录。</li>
+      <li>进入「令牌管理」。</li>
+      <li>点击「添加令牌」。</li>
+      <li>复制生成的 API Key。</li>
+    </ol>
+    <p><a class="btn primary" href="https://api.lumiapi.xyz/register">前往注册</a></p>
+  </section>
+
+  <section class="section" id="auth">
+    <h2>认证方式</h2>
+    <p>请求时在 Header 中携带 Bearer Token：</p>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>Authorization: Bearer YOUR_LUMI_API_KEY</code></pre>
+    </div>
+    <div class="warn">不要把 API Key 暴露在前端网页、公开仓库或截图中。</div>
+  </section>
+
+  <section class="section" id="python">
+    <h2>Python 示例</h2>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>from openai import OpenAI
+```
+
+client = OpenAI(
+api_key="你的 Lumi API Key",
+base_url="https://api.lumiapi.xyz/v1"
+)
+
+response = client.chat.completions.create(
+model="gpt-4.1-mini",
+messages=[
+{"role": "user", "content": "你好，介绍一下 Lumi API"}
+]
+)
+
+print(response.choices[0].message.content)</code></pre> </div> </section>
+
+```
+  <section class="section" id="javascript">
+    <h2>JavaScript 示例</h2>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>import OpenAI from "openai";
+```
+
+const client = new OpenAI({
+apiKey: "你的 Lumi API Key",
+baseURL: "https://api.lumiapi.xyz/v1"
+});
+
+const response = await client.chat.completions.create({
+model: "gpt-4.1-mini",
+messages: [
+{ role: "user", content: "Hello Lumi API" }
+]
+});
+
+console.log(response.choices[0].message.content);</code></pre> </div> </section>
+
+```
+  <section class="section" id="curl">
+    <h2>Curl 示例</h2>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>curl https://api.lumiapi.xyz/v1/chat/completions \
+```
+
+-H "Authorization: Bearer YOUR_LUMI_API_KEY" 
+-H "Content-Type: application/json" 
+-d '{
+"model": "gpt-4.1-mini",
+"messages": [
+{"role": "user", "content": "Hello Lumi API"}
+]
+}'</code></pre> </div> </section>
+
+```
+  <section class="section" id="chat">
+    <h2>聊天接口</h2>
+    <p>接口地址：</p>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>POST /v1/chat/completions</code></pre>
+    </div>
+    <table class="table">
+      <tr><th>参数</th><th>说明</th></tr>
+      <tr><td>model</td><td>模型名称，例如 gpt-4.1-mini</td></tr>
+      <tr><td>messages</td><td>对话消息数组</td></tr>
+      <tr><td>temperature</td><td>随机性，通常 0.2 - 1.0</td></tr>
+      <tr><td>stream</td><td>是否启用流式输出</td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="models">
+    <h2>模型列表</h2>
+    <p>当前建议开放这些常用模型：</p>
+    <div>
+      <span class="pill">gpt-4.1</span>
+      <span class="pill">gpt-4.1-mini</span>
+      <span class="pill">gpt-4o</span>
+      <span class="pill">gpt-4o-mini</span>
+      <span class="pill">o4-mini</span>
+      <span class="pill">text-embedding-3-small</span>
+      <span class="pill">text-embedding-3-large</span>
+    </div>
+  </section>
+
+  <section class="section" id="embedding">
+    <h2>Embedding</h2>
+    <div class="codebox">
+      <button class="copy" onclick="copyCode(this)">复制</button>
+      <pre><code>response = client.embeddings.create(
+model="text-embedding-3-small",
+input="Lumi API 是一个 AI API 平台"
+```
+
+)
+
+print(response.data[0].embedding)</code></pre> </div> </section>
+
+```
+  <section class="section" id="errors">
+    <h2>常见错误码</h2>
+    <table class="table">
+      <tr><th>状态码</th><th>含义</th><th>处理方法</th></tr>
+      <tr><td>400</td><td>请求参数错误</td><td>检查 model、messages、max_tokens 等参数</td></tr>
+      <tr><td>401</td><td>认证失败</td><td>检查 API Key 是否正确</td></tr>
+      <tr><td>403</td><td>权限不足</td><td>检查账号额度和模型权限</td></tr>
+      <tr><td>429</td><td>请求过快</td><td>降低并发或稍后重试</td></tr>
+      <tr><td>500</td><td>上游服务异常</td><td>稍后重试或切换模型</td></tr>
+    </table>
+  </section>
+
+  <section class="section" id="limits">
+    <h2>速率限制</h2>
+    <p>速率限制会根据账号分组、渠道、模型和额度策略调整。正式使用前建议先在控制台测试模型可用性。</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div class="grid">
+      <div class="card"><h3>是否兼容 OpenAI SDK？</h3><p>兼容。只需要修改 base_url 为 https://api.lumiapi.xyz/v1。</p></div>
+      <div class="card"><h3>可以在客户端使用吗？</h3><p>可以，支持 Cherry Studio、Cursor、Cline、Open WebUI 等。</p></div>
+      <div class="card"><h3>如何查看消耗？</h3><p>登录控制台，在使用日志和额度页面查看。</p></div>
+      <div class="card"><h3>如何充值？</h3><p>支付功能上线后，可在钱包管理中充值。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Lumi API Docs · <a href="https://api.lumiapi.xyz">控制台</a>
+  </footer>
+</main>
+```
+
+  </div>
+
+  <script>
+    function copyCode(btn){
+      const code = btn.parentElement.querySelector("code").innerText;
+      navigator.clipboard.writeText(code).then(()=>alert("已复制"));
+    }
+  </script>
+
+</body>
+</html>
